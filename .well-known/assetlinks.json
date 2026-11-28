@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.canterburyschools.admission",
+        "sha256_cert_fingerprints": ["49:77:54:B5:7B:88:BF:9A:C6:6E:62:26:47:AE:AA:ED:F8:6C:2C:8D:7B:F1:B1:82:B5:8D:DA:B7:F3:90:B9:FD"]
+      }
+    }]
