@@ -41,7 +41,7 @@ a.btn{display:block;text-align:center;text-decoration:none}.chk{display:flex;gap
 .upi{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;margin-top:6px;word-break:break-all}.upi .chip{padding:6px 12px;font-size:13px}
 .gd{padding:0}.gd summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--pri);padding:16px 18px;list-style:none}.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:"\25BE";float:right}.gd details[open] summary::after{content:"\25B4"}.gd .in{padding:0 18px 16px}
 .gh{font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--pri)}.age{width:100%;border-collapse:collapse;font-size:12.5px}.age th,.age td{border:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.age th{background:var(--chip)}
-.gn{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--mute)}.chip.off,.chip:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}.info{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--chip)}.cn{font-size:12.5px;color:var(--mute);margin-top:6px}
+.gn{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--mute)}.chip.off,.chip:disabled{opacity:.4;cursor:not-allowed}.chip.rec:not([aria-pressed="true"]){background:#fff0c2;border-color:var(--acc);box-shadow:0 0 0 3px rgba(233,162,27,.4);font-weight:700;color:#1c2541}.chip.rec::before{content:"\2713 "}.info{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--chip)}.cn{font-size:12.5px;color:var(--mute);margin-top:6px}
 footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:20px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1c2541"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -51,20 +51,13 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:20px}
 <main>
 <div id="formWrap">
 <div class="card gd"><details open><summary>📋 Admission Guidelines · Session 2027–28</summary><div class="in">
-<div class="gh">1. Eligibility – Age limit (as on 31 March 2027)</div>
+<div class="gh">1. Eligibility – Age limit for Balvatika (as on 31 March 2027)</div>
 <table class="age"><tr><th>Class</th><th>Age</th><th>Date of birth</th></tr>
 <tr><td>Nursery<br>(Balvatika 1)</td><td>3+ up to 4 years</td><td>01-04-2023 to 31-03-2024</td></tr>
 <tr><td>LKG<br>(Balvatika 2)</td><td>4+ up to 5 years</td><td>01-04-2022 to 31-03-2023</td></tr>
 <tr><td>UKG<br>(Balvatika 3)</td><td>5+ up to 6 years</td><td>01-04-2021 to 31-03-2022</td></tr>
-<tr><td>Class I</td><td>5+ up to 6 years</td><td>01-04-2021 to 31-03-2022</td></tr>
-<tr><td>Class II</td><td>7+ up to 8 years</td><td>01-04-2019 to 31-03-2020</td></tr>
-<tr><td>Class III</td><td>8+ up to 9 years</td><td>01-04-2018 to 31-03-2019</td></tr>
-<tr><td>Class IV</td><td>9+ up to 10 years</td><td>01-04-2017 to 31-03-2018</td></tr>
-<tr><td>Class V</td><td>10+ up to 11 years</td><td>01-04-2016 to 31-03-2017</td></tr>
-<tr><td>Class VI</td><td>11+ up to 12 years</td><td>01-04-2015 to 31-03-2016</td></tr>
-<tr><td>Class VII</td><td>12+ up to 13 years</td><td>01-04-2014 to 31-03-2015</td></tr>
-<tr><td>Class VIII</td><td>13+ up to 14 years</td><td>01-04-2013 to 31-03-2014</td></tr></table>
-<ul class="gn"><li>Nursery and UKG: new admission only.</li><li>LKG: students promoted from NUR class 2026-27 + new admission only.</li><li>Class I: students promoted from KG class 2026-27.</li><li>Class II to VIII: age limit rises by one year for each class.</li><li><b>Class II to VIII: registration is treated as a Waiting Form.</b></li></ul>
+</table>
+<ul class="gn"><li>Nursery and UKG: new admission only.</li><li>LKG: students promoted from NUR class 2026-27 + new admission only.</li><li>Class I: students promoted from KG class 2026-27.</li><li>Class I to VIII: as per age criteria of Education Department.</li><li><b>Class II to VIII: registration is treated as a Waiting Form.</b></li></ul>
 <div class="gh">2. Admission schedule</div>
 <table class="age"><tr><td>Admission process and forms start</td><td><b>01.12.2026</b></td></tr>
 <tr><td>Last date of submission of forms</td><td><b>28.12.2026</b></td></tr>
@@ -128,19 +121,19 @@ var sel="",gender="",msg="",school="";
 var $=function(i){return document.getElementById(i)};
 function drawS(){var box=$("schools");box.innerHTML="";schools.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="sch";b.setAttribute("aria-pressed",s.n===school);b.innerHTML="<b></b><small></small>";b.firstChild.textContent=s.n;b.lastChild.textContent=s.a;b.onclick=function(){school=s.n;$("e_school").textContent="";drawS()};box.appendChild(b)})}
 drawS();
-var RULES={"Balvatika 1 / Nursery":["2023-04-01","2024-03-31"],"Balvatika 2 / LKG":["2022-04-01","2023-03-31"],"Balvatika 3 / UKG":["2021-04-01","2022-03-31"],"Class 1":["2021-04-01","2022-03-31"],"Class 2":["2019-04-01","2020-03-31"],"Class 3":["2018-04-01","2019-03-31"],"Class 4":["2017-04-01","2018-03-31"],"Class 5":["2016-04-01","2017-03-31"],"Class 6":["2015-04-01","2016-03-31"],"Class 7":["2014-04-01","2015-03-31"],"Class 8":["2013-04-01","2014-03-31"]};
+var RULES={"Balvatika 1 / Nursery":["2023-04-01","2024-03-31"],"Balvatika 2 / LKG":["2022-04-01","2023-03-31"],"Balvatika 3 / UKG":["2021-04-01","2022-03-31"]};
 var NOTES={"Balvatika 1 / Nursery":"New admission only.","Balvatika 2 / LKG":"For students promoted from NUR class 2026-27 + new admission only.","Balvatika 3 / UKG":"New admission only.","Class 1":"For students promoted from KG class 2026-27.","Class 2":"Registration for this class is treated as a Waiting Form.","Class 3":"Registration for this class is treated as a Waiting Form.","Class 4":"Registration for this class is treated as a Waiting Form.","Class 5":"Registration for this class is treated as a Waiting Form.","Class 6":"Registration for this class is treated as a Waiting Form.","Class 7":"Registration for this class is treated as a Waiting Form.","Class 8":"Registration for this class is treated as a Waiting Form."};
-function okFor(c){var d=$("dob").value;if(!d)return null;var r=RULES[c];return r?(d>=r[0]&&d<=r[1]):true}
+function okFor(c){var r=RULES[c];if(!r)return true;var d=$("dob").value;if(!d)return null;return d>=r[0]&&d<=r[1]}
 function ageTxt(){var d=$("dob").value;if(!d)return"";var p=d.split("-"),m=(2027-(+p[0]))*12+(3-(+p[1]));if(m<0)return"not born yet";return Math.floor(m/12)+" yr "+(m%12)+" mo"}
 function draw(){var t=$("q").value.trim().toLowerCase(),box=$("chips"),d=$("dob").value;box.innerHTML="";var n=0;
 if(sel&&okFor(sel)!==true)sel="";
 classes.forEach(function(c){var lc=c.toLowerCase();if(t&&lc.indexOf(t)<0&&lc.replace("class ","").indexOf(t)<0)return;n++;
 var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",c===sel);
-if(okFor(c)!==true){b.disabled=true;b.className="chip off";b.setAttribute("aria-pressed","false")}else b.onclick=function(){sel=c;$("e_class").textContent="";draw()};
+if(okFor(c)!==true){b.disabled=true;b.className="chip off";b.setAttribute("aria-pressed","false")}else{if(RULES[c])b.className="chip rec";b.onclick=function(){sel=c;$("e_class").textContent="";draw()}};
 box.appendChild(b)});$("none").hidden=n>0;
-if(!d)$("ageinfo").textContent="Please enter the student's date of birth first. Classes matching the age criteria will then open for selection.";
+if(!d)$("ageinfo").textContent="Balvatika 1 to 3 open after you enter the date of birth (age criteria apply). Class 1 to 8: as per age criteria of Education Department.";
 else{var el=classes.filter(function(c){return RULES[c]&&okFor(c)});
-$("ageinfo").textContent="Age on 31 March 2027: "+ageTxt()+". "+(el.length?"Eligible: "+el.join(", ")+".":"No class matches this date of birth. Please check the guidelines above.")}
+$("ageinfo").textContent="Age on 31 March 2027: "+ageTxt()+". "+(el.length?"Highlighted class matches the date of birth: "+el.join(", ")+".":"This date of birth does not match Balvatika 1 to 3. Class 1 to 8 can still be selected (age as per Education Department criteria).")}
 $("cnote").textContent=sel?(NOTES[sel]||""):"";$("submit").textContent=/^Class [2-8]$/.test(sel)?"Submit Waiting Form":"Submit Registration"}
 $("q").oninput=draw;
 function onDob(){var prev=sel;$("e_dob").textContent="";draw();$("e_class").textContent=(prev&&!sel)?"Selected class does not match the date of birth. Please choose again.":""}
