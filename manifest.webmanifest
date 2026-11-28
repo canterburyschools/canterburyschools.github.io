@@ -1,4 +1,9 @@
 {
+ "id": "/",
+ "lang": "en-IN",
+ "categories": [
+  "education"
+ ],
  "name": "Canterbury School Registration",
  "short_name": "Canterbury",
  "description": "Online admission registration for Canterbury Public School, Canterbury Modern Public School and Canterbury Model Public School.",
