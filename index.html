@@ -105,6 +105,9 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:20px}
 <div style="text-align:center;margin-top:14px;font-weight:700;font-size:17px;color:var(--pri)">Pay ₹25 by scanning the following QR code</div>
 <div class="note" style="text-align:center">Open any UPI app (Google Pay, PhonePe, Paytm, BHIM), scan this QR and pay ₹25. Then come back here and tick the box below.<br>Using this same phone? Take a screenshot of the QR, then choose "Scan from gallery" in your UPI app.</div>
 <img class="qr" id="qrimg" alt="UPI QR code for ₹25" src="">
+<div style="text-align:center;margin-top:16px;font-weight:700;font-size:16px;color:var(--pri)">Or pay ₹25 by tapping the button</div>
+<a class="btn alt" id="payBtn" href="#" style="margin-top:8px">Pay ₹25 Now</a>
+<div class="note" style="text-align:center">On a phone, this opens your UPI app (Google Pay, PhonePe, Paytm, BHIM) with ₹25 filled in. After paying, come back here and tick the box below. On a computer, please use the QR code.</div>
 <div class="upi"><span id="upiid"></span><button type="button" class="chip" id="cp">Copy</button></div>
 <div class="note" style="text-align:center">Paying to: <b id="payto"></b></div></div>
 <label class="chk"><input type="checkbox" id="paid"> I have paid ₹25</label><div class="err" id="e_paid"></div>
@@ -132,7 +135,8 @@ var PAY={"Canterbury Public School": {"upi": "MAB.037111011450199@AXISBANK", "qr
 var WA={"Canterbury Public School":"918510999369","Canterbury Modern Public School":"917011136130","Canterbury Model Public School":""};
 var AREA={"Canterbury Public School":"Yamuna Vihar / यमुना विहार","Canterbury Modern Public School":"Bhajanpura / भजनपुरा","Canterbury Model Public School":"Vijay Park / विजय पार्क"};
 function waFor(sc){return WA[sc]||SCHOOL_WHATSAPP}
-function showPay(){var p=PAY[school];$("payNone").hidden=!!p;$("payWrap").hidden=!p;if(p){$("qrimg").src=p.qr;$("upiid").textContent=p.upi;$("payto").textContent=school+" – "+AREA[school]+" (Axis Bank)";$("cp").textContent="Copy"}}
+function upiLink(u,n){return "upi://pay?pa="+u+"&pn="+encodeURIComponent(n)+"&am=25.00&cu=INR&mc=8299&tn="+encodeURIComponent("Registration Fee")}
+function showPay(){var p=PAY[school];$("payNone").hidden=!!p;$("payWrap").hidden=!p;if(p){$("qrimg").src=p.qr;$("payBtn").href=upiLink(p.upi,school);$("upiid").textContent=p.upi;$("payto").textContent=school+" – "+AREA[school]+" (Axis Bank)";$("cp").textContent="Copy"}}
 
 var $=function(i){return document.getElementById(i)};
 function drawS(){var box=$("schools");box.innerHTML="";schools.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="sch";b.setAttribute("aria-pressed",s.n===school);b.innerHTML="<b></b><small></small>";b.firstChild.textContent=s.n;b.lastChild.textContent=s.a;b.onclick=function(){if(school!==s.n)$("paid").checked=false;school=s.n;$("e_school").textContent="";drawS();showPay()};box.appendChild(b)})}
