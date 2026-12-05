@@ -107,9 +107,10 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:20px}
 <div style="text-align:center;margin-top:14px;font-weight:700;font-size:17px;color:var(--pri)">Pay ₹25 by scanning the following QR code</div>
 <div class="note" style="text-align:center">Open any UPI app (Google Pay, PhonePe, Paytm, BHIM), scan this QR and pay ₹25. Then come back here and tick the box below.<br>Using this same phone? Take a screenshot of the QR, then choose "Scan from gallery" in your UPI app.</div>
 <img class="qr" id="qrimg" alt="UPI QR code for ₹25" src="">
-<div style="text-align:center;margin-top:18px;font-weight:700;font-size:17px;color:var(--pri)">Pay ₹25 Now – tap your payment app</div>
-<div class="apps" id="apps"></div>
-<a class="btn ghost" id="payBtn" href="#" style="margin-top:10px">Other UPI app</a>
+<a class="btn" id="payBtn" href="#" style="margin-top:18px;font-size:18px">Pay ₹25 Now</a>
+<div style="text-align:center;margin-top:12px;font-size:14px">UPI ID: <b id="upiTxt" style="user-select:all;word-break:break-all"></b></div>
+<button class="btn ghost" id="copyUpi" type="button" style="margin-top:8px">Copy UPI ID</button>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--pri);text-align:center">Pay button opens the wrong app? Choose your app</summary><div class="apps" id="apps"></div></details>
 <div class="note" style="text-align:center">Tap your app. It opens with ₹25 and the school's account already filled in. If a button does nothing, that app is not installed on your phone: use another button or scan the QR code above. The QR code works in every UPI app. On a computer, please use the QR code.</div>
 <div class="upi"><span id="upiid"></span><button type="button" class="chip" id="cp">Copy</button></div>
 <div class="note" style="text-align:center">Paying to: <b id="payto"></b></div></div>
@@ -142,8 +143,9 @@ var APPS=[{c:"gp",n:"Google Pay",pkg:"com.google.android.apps.nbu.paisa.user",io
 function uq(u,n){return "pa="+u+"&pn="+encodeURIComponent(n)+"&am=25.00&cu=INR&mc=8299&tn="+encodeURIComponent("Registration Fee")}
 function appLink(a,u,n){var ua=navigator.userAgent||"";if(/Android/i.test(ua))return "intent://pay?"+uq(u,n)+"#Intent;scheme=upi;package="+a.pkg+";end";if(/iPhone|iPad|iPod/i.test(ua))return a.ios+"?"+uq(u,n);return "upi://pay?"+uq(u,n)}
 function renderApps(u,n){var box=$("apps");box.innerHTML="";APPS.forEach(function(a){var l=document.createElement("a");l.className=a.c;l.textContent=a.n;l.href=appLink(a,u,n);box.appendChild(l)})}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="copyUpi"){var t=$("upiTxt").textContent,b=e.target;function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy UPI ID"},2000)}try{navigator.clipboard.writeText(t).then(ok,function(){window.prompt("Copy this UPI ID",t)})}catch(x){window.prompt("Copy this UPI ID",t)}}});
 function upiLink(u,n){return "upi://pay?pa="+u+"&pn="+encodeURIComponent(n)+"&am=25.00&cu=INR&mc=8299&tn="+encodeURIComponent("Registration Fee")}
-function showPay(){var p=PAY[school];$("payNone").hidden=!!p;$("payWrap").hidden=!p;if(p){$("qrimg").src=p.qr;$("payBtn").href=upiLink(p.upi,school);renderApps(p.upi,school);$("upiid").textContent=p.upi;$("payto").textContent=school+" – "+AREA[school]+" (Axis Bank)";$("cp").textContent="Copy"}}
+function showPay(){var p=PAY[school];$("payNone").hidden=!!p;$("payWrap").hidden=!p;if(p){$("qrimg").src=p.qr;$("payBtn").href=upiLink(p.upi,school);renderApps(p.upi,school);$("upiTxt").textContent=p.upi;$("upiid").textContent=p.upi;$("payto").textContent=school+" – "+AREA[school]+" (Axis Bank)";$("cp").textContent="Copy"}}
 
 var $=function(i){return document.getElementById(i)};
 function drawS(){var box=$("schools");box.innerHTML="";schools.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="sch";b.setAttribute("aria-pressed",s.n===school);b.innerHTML="<b></b><small></small>";b.firstChild.textContent=s.n;b.lastChild.textContent=s.a;b.onclick=function(){if(school!==s.n)$("paid").checked=false;school=s.n;$("e_school").textContent="";drawS();showPay()};box.appendChild(b)})}
