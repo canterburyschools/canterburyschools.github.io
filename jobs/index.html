@@ -289,9 +289,9 @@ var files = {photo:null, cv:null, payShot:null};
 /* chip groups */
 function chipGroup(id,opts,key,cb){var w=$(id);opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;b.setAttribute("aria-pressed","false");
 b.onclick=function(){w.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});state[key]=o;$("e_"+key).textContent="";if(cb)cb(o);prog()};w.appendChild(b)})}
-var TEACH=["TGT","PGT","PRT / AT","NTT","Computer Teacher","Drawing Teacher","Music / Dance Teacher","PTI / Sports"];
+var TEACH=["TGT","PRT / AT","NTT","Computer Teacher","Drawing Teacher","Music / Dance Teacher","PTI / Sports"];
 chipGroup("posts",TEACH.concat(["Librarian","Clerk","Accountant","Receptionist","Supervisor","Other"]),"post",function(o){
- $("subjWrap").hidden=!(o==="TGT"||o==="PGT"||o==="PRT / AT");$("otherPostWrap").hidden=o!=="Other"});
+ $("subjWrap").hidden=!(o==="TGT"||o==="PRT / AT");$("otherPostWrap").hidden=o!=="Other"});
 chipGroup("cat",["GEN","OBC","SC","ST","EWS"],"cat");
 chipGroup("gender",["Male","Female","Other"],"gender");
 chipGroup("hasExp",["Yes","No, I am a fresher"],"hasExp",function(o){$("expWrap").hidden=o!=="Yes";if(o==="Yes"&&!$("exp").children.length)addExp()});
