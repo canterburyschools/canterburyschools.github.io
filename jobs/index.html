@@ -91,7 +91,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 <div id="formWrap">
 
 <div class="card">
-<p class="hint" style="margin:0">Takes about 10 minutes. Fields marked <b>*</b> are required. Names are saved in CAPITAL letters automatically. Application fee: <b>₹100</b> (pay by UPI in step 9).</p>
+<p class="hint" style="margin:0">Takes about 10 minutes. Fields marked <b>*</b> are required. Names are saved in CAPITAL letters automatically. Job Registration Charges: <b>₹100 (non-refundable)</b>, paid by UPI in step 9.</p>
 </div>
 
 <!-- 1 POST -->
@@ -221,15 +221,16 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 
 <!-- 9 FEE -->
 <div class="card">
-<h2><span>9</span>Application fee</h2>
-<div class="fee"><span>Pay to Canterbury Public School, Yamuna Vihar</span><b>₹ 100</b></div>
-<div class="center" style="margin-top:14px;font-weight:700;font-size:16px;color:var(--pri)">Scan this QR with any UPI app and pay ₹100</div>
+<h2><span>9</span>Job Registration Charges</h2>
+<div class="fee"><span>Job Registration Charges<br><small style="font-weight:600;color:var(--err)">Non-refundable</small></span><b>₹ 100</b></div>
+<div class="note" style="margin-top:8px">Pay to <b>Canterbury Public School, Yamuna Vihar</b>. Pay <b>exactly ₹100</b> — a payment of any other amount is not accepted and the application will be rejected.</div>
+<div class="center" style="margin-top:14px;font-weight:700;font-size:16px;color:var(--pri)">Scan this QR with any UPI app — amount ₹100 is fixed</div>
 <img class="qr" src="qr-yamuna-vihar-100.png" alt="UPI QR code to pay ₹100 to Canterbury Public School">
 <div class="center" style="font-size:14px">UPI ID: <b id="upiTxt" style="user-select:all;word-break:break-all">MAB.037111011450199@AXISBANK</b></div>
 <div class="center noprint"><button class="btn ghost sm" id="copyUpi" type="button">Copy UPI ID</button></div>
 <p class="note center noprint">On this phone? Tap your app below. It opens with ₹100 and the school's account already filled in.</p>
 <div class="apps noprint" id="apps"></div>
-<label for="utr">UPI Transaction ID / UTR No. (12 digits) *</label>
+<label for="utr">UPI Transaction ID / UTR No. of the ₹100 payment (12 digits) *</label>
 <input id="utr" inputmode="numeric" maxlength="22" placeholder="Shown in your UPI app after payment"><div class="err" id="e_utr"></div>
 <div class="row">
 <div><label for="payDate">Payment date *</label><input id="payDate" type="date"><div class="err" id="e_payDate"></div></div>
@@ -238,12 +239,13 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 <label>Payment screenshot *</label>
 <div class="file"><input id="payShot" type="file" accept="image/*"><div class="prev" id="payPrev"></div></div>
 <div class="err" id="e_payShot"></div>
+<label class="chk"><input type="checkbox" id="feeOk"><span>I have paid exactly ₹100 and I understand that the Job Registration Charges are <b>non-refundable</b>. *</span></label><div class="err" id="e_feeOk"></div>
 </div>
 
 <!-- 10 DECLARATION -->
 <div class="card">
 <h2><span>10</span>Declaration</h2>
-<div class="decl">I hereby certify that all statements made and information given by me in this application are true, complete and correct to the best of my knowledge and belief, and nothing has been concealed. If any information is found false or incorrect before or after the interview or appointment, action can be taken against me by the school management and my candidature / appointment shall automatically stand cancelled / terminated.</div>
+<div class="decl">I hereby certify that all statements made and information given by me in this application are true, complete and correct to the best of my knowledge and belief, and nothing has been concealed. If any information is found false or incorrect before or after the interview or appointment, action can be taken against me by the school management and my candidature / appointment shall automatically stand cancelled / terminated. I understand that the Job Registration Charges of ₹100 are non-refundable.</div>
 <label class="chk"><input type="checkbox" id="agree"><span>I agree to the above declaration. *</span></label><div class="err" id="e_agree"></div>
 <div class="row">
 <div><label for="sign">Type your full name as signature *</label><input id="sign" class="up"><div class="err" id="e_sign"></div></div>
@@ -366,7 +368,7 @@ $("cv").addEventListener("change",function(){var f=this.files[0];$("e_cv").textC
 
 /* payment apps */
 var APPS=[{c:"gp",n:"Google Pay",pkg:"com.google.android.apps.nbu.paisa.user",ios:"gpay://upi/pay"},{c:"pp",n:"PhonePe",pkg:"com.phonepe.app",ios:"phonepe://pay"},{c:"pt",n:"Paytm",pkg:"net.one97.paytm",ios:"paytmmp://pay"},{c:"bh",n:"BHIM",pkg:"in.org.npci.upiapp",ios:"upi://pay"}];
-function uq(){return "pa="+UPI+"&pn="+encodeURIComponent(PAYEE)+"&am="+FEE.toFixed(2)+"&cu=INR&mc=8299&tn="+encodeURIComponent("Job Application Fee")}
+function uq(){return "pa="+UPI+"&pn="+encodeURIComponent(PAYEE)+"&am="+FEE.toFixed(2)+"&mam="+FEE.toFixed(2)+"&cu=INR&mc=8299&tn="+encodeURIComponent("Job Registration Charges")}
 function appLink(a){var ua=navigator.userAgent||"";if(/Android/i.test(ua))return "intent://pay?"+uq()+"#Intent;scheme=upi;package="+a.pkg+";end";if(/iPhone|iPad|iPod/i.test(ua))return a.ios+"?"+uq();return "upi://pay?"+uq()}
 APPS.forEach(function(a){var l=document.createElement("a");l.className=a.c;l.href=appLink(a);l.textContent=a.n;$("apps").appendChild(l)});
 $("copyUpi").onclick=function(){var b=this;function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy UPI ID"},2000)}try{navigator.clipboard.writeText(UPI).then(ok,ok)}catch(e){ok()}};
@@ -404,6 +406,7 @@ chk(setE("comp",state.comp?"":"Please choose Yes or No"),$("comp"));
 chk(setE("utr",/^\d{12}$/.test(v("utr"))||/^[A-Za-z0-9]{10,22}$/.test(v("utr"))?"":"Enter the 12-digit UPI transaction ID / UTR"),$("utr"));
 chk(setE("payDate",v("payDate")?"":"Enter payment date"),$("payDate"));
 chk(setE("payShot",files.payShot?"":"Please upload the payment screenshot","payShot"),$("payShot"));
+chk(setE("feeOk",$("feeOk").checked?"":"Please confirm you paid exactly ₹100 (non-refundable)","feeOk"),$("feeOk"));
 chk(setE("agree",$("agree").checked?"":"Please tick the declaration","agree"),$("agree"));
 chk(setE("sign",v("sign")?"":"Type your name as signature"),$("sign"));
 if(first){first.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)try{first.focus({preventScroll:true})}catch(e){}}
@@ -426,7 +429,7 @@ L.push("EXPERIENCE: "+(state.hasExp==="Yes"?(expTotalTxt||"-"):"Fresher"));ex.fo
 p("Current/last salary",v("curSal")?"₹"+v("curSal"):"");p("Expected salary","₹"+v("expSal"));p("Can join",v("notice"));L.push("");
 p("Languages",lg.join("; "));p("Computer knowledge",state.comp+(v("compSkills")?" – "+v("compSkills"):""));p("Hobbies",v("hobbies"));L.push("");
 rf.forEach(function(r,i){p("Reference "+(i+1),[r.name,r.desig,r.addr,r.ph].filter(Boolean).join(" | "))});p("Recommended by",v("recBy"));L.push("");
-p("Fee","₹"+FEE+" via UPI to "+UPI);p("UTR / Txn ID",v("utr"));p("Payment date",v("payDate").split("-").reverse().join("-"));p("Paid from",v("payer"));L.push("");
+p("Job Registration Charges","₹"+FEE+" (non-refundable) via UPI to "+UPI);p("UTR / Txn ID",v("utr"));p("Payment date",v("payDate").split("-").reverse().join("-"));p("Paid from",v("payer"));L.push("");
 L.push("Declaration accepted. Signed: "+v("sign")+", "+v("place"));
 return {text:L.join("\n"),acad:ac,exp:ex,refs:rf,langs:lg}}
 
