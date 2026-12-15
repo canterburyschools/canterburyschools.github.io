@@ -91,7 +91,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 <div id="formWrap">
 
 <div class="card">
-<p class="hint" style="margin:0">Takes about 10 minutes. Fields marked <b>*</b> are required. Names are saved in CAPITAL letters automatically. Job Registration Charges: <b>₹100 (non-refundable)</b>, paid by UPI in step 9.</p>
+<p class="hint" style="margin:0">Takes about 10 minutes. Fields marked <b>*</b> are required. Names are saved in CAPITAL letters automatically.</p>
 </div>
 
 <!-- 1 POST -->
@@ -219,33 +219,10 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 <div class="err" id="e_cv"></div>
 </div>
 
-<!-- 9 FEE -->
+<!-- 9 DECLARATION -->
 <div class="card">
-<h2><span>9</span>Job Registration Charges</h2>
-<div class="fee"><span>Job Registration Charges<br><small style="font-weight:600;color:var(--err)">Non-refundable</small></span><b>₹ 100</b></div>
-<div class="note" style="margin-top:8px">Pay to <b>Canterbury Public School, Yamuna Vihar</b>. Pay <b>exactly ₹100</b> — a payment of any other amount is not accepted and the application will be rejected.</div>
-<div class="center" style="margin-top:14px;font-weight:700;font-size:16px;color:var(--pri)">Scan this QR with any UPI app — amount ₹100 is fixed</div>
-<img class="qr" src="qr-yamuna-vihar-100.png" alt="UPI QR code to pay ₹100 to Canterbury Public School">
-<div class="center" style="font-size:14px">UPI ID: <b id="upiTxt" style="user-select:all;word-break:break-all">MAB.037111011450199@AXISBANK</b></div>
-<div class="center noprint"><button class="btn ghost sm" id="copyUpi" type="button">Copy UPI ID</button></div>
-<p class="note center noprint">On this phone? Tap your app below. It opens with ₹100 and the school's account already filled in.</p>
-<div class="apps noprint" id="apps"></div>
-<label for="utr">UPI Transaction ID / UTR No. of the ₹100 payment (12 digits) *</label>
-<input id="utr" inputmode="numeric" maxlength="22" placeholder="Shown in your UPI app after payment"><div class="err" id="e_utr"></div>
-<div class="row">
-<div><label for="payDate">Payment date *</label><input id="payDate" type="date"><div class="err" id="e_payDate"></div></div>
-<div><label for="payer">Paid from (name / UPI app)</label><input id="payer" placeholder="e.g. Google Pay – Ravi Kumar"></div>
-</div>
-<label>Payment screenshot *</label>
-<div class="file"><input id="payShot" type="file" accept="image/*"><div class="prev" id="payPrev"></div></div>
-<div class="err" id="e_payShot"></div>
-<label class="chk"><input type="checkbox" id="feeOk"><span>I have paid exactly ₹100 and I understand that the Job Registration Charges are <b>non-refundable</b>. *</span></label><div class="err" id="e_feeOk"></div>
-</div>
-
-<!-- 10 DECLARATION -->
-<div class="card">
-<h2><span>10</span>Declaration</h2>
-<div class="decl">I hereby certify that all statements made and information given by me in this application are true, complete and correct to the best of my knowledge and belief, and nothing has been concealed. If any information is found false or incorrect before or after the interview or appointment, action can be taken against me by the school management and my candidature / appointment shall automatically stand cancelled / terminated. I understand that the Job Registration Charges of ₹100 are non-refundable.</div>
+<h2><span>9</span>Declaration</h2>
+<div class="decl">I hereby certify that all statements made and information given by me in this application are true, complete and correct to the best of my knowledge and belief, and nothing has been concealed. If any information is found false or incorrect before or after the interview or appointment, action can be taken against me by the school management and my candidature / appointment shall automatically stand cancelled / terminated.</div>
 <label class="chk"><input type="checkbox" id="agree"><span>I agree to the above declaration. *</span></label><div class="err" id="e_agree"></div>
 <div class="row">
 <div><label for="sign">Type your full name as signature *</label><input id="sign" class="up"><div class="err" id="e_sign"></div></div>
@@ -280,13 +257,12 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 /* ===== SETTINGS: paste your Google Apps Script Web App URL below ===== */
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbyrl-ldvPT54S5YwjZ8LiA3Vt3uuSRKZpQEfa83t-QvIPyRXZ06KOx1KNGWP_W52D4cXQ/exec";
 var SCHOOL_EMAIL = "canterburyadmission2027@gmail.com";
-var UPI = "MAB.037111011450199@AXISBANK", PAYEE = "Canterbury Public School", FEE = 100;
 /* ==================================================================== */
 
 var $ = function(id){return document.getElementById(id)};
 var v = function(id){var e=$(id);return e?String(e.value||"").trim():""};
 var state = {post:"",cat:"",gender:"",hasExp:"",comp:""};
-var files = {photo:null, cv:null, payShot:null};
+var files = {photo:null, cv:null};
 
 /* chip groups */
 function chipGroup(id,opts,key,cb){var w=$(id);opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;b.setAttribute("aria-pressed","false");
@@ -302,13 +278,13 @@ chipGroup("comp",["Yes","No"],"comp",function(o){$("compWrap").hidden=o!=="Yes"}
 /* uppercase */
 document.querySelectorAll("input.up").forEach(function(i){i.addEventListener("input",function(){var p=i.selectionStart;i.value=i.value.toUpperCase();try{i.setSelectionRange(p,p)}catch(e){}})});
 /* digits only */
-["mobile","alt","pin","fPh","mPh","sPh","utr","curSal","expSal"].forEach(function(id){$(id).addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")})});
+["mobile","alt","pin","fPh","mPh","sPh","curSal","expSal"].forEach(function(id){$(id).addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")})});
 $("aadhaar").addEventListener("input",function(){var d=this.value.replace(/\D/g,"").slice(0,12);this.value=d.replace(/(\d{4})(?=\d)/g,"$1 ")});
 
 /* dates */
 var now=new Date();function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 $("today").textContent=now.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
-$("dob").max=iso(now);$("payDate").max=iso(now);$("payDate").value=iso(now);
+$("dob").max=iso(now);
 function ymd(a,b){var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return {y:y,m:m,d:d}}
 var ageTxt="";
 $("dob").addEventListener("change",function(){var d=new Date(this.value);if(isNaN(d)){$("age").textContent="Age: —";ageTxt="";return}var a=ymd(d,now);ageTxt=a.y+" years "+a.m+" months "+a.d+" days";$("age").textContent="Age as on today: "+ageTxt;$("e_dob").textContent=""});
@@ -363,18 +339,11 @@ function getRefs(){var out=[];$("refs").querySelectorAll(".sub").forEach(functio
 /* files */
 function shrink(file,max,cb){var fr=new FileReader();fr.onload=function(){var img=new Image();img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.82))};img.onerror=function(){cb(null)};img.src=fr.result};fr.readAsDataURL(file)}
 function imgInput(id,max,prevId,key){$(id).addEventListener("change",function(){var f=this.files[0];if(!f)return;$("e_"+key).textContent="";shrink(f,max,function(d){if(!d){$("e_"+key).textContent="Could not read this image. Try another.";return}files[key]={name:key+".jpg",type:"image/jpeg",data:d.split(",")[1]};$(prevId).innerHTML='<img src="'+d+'" alt=""><span>✓ Ready ('+Math.round(d.length*0.75/1024)+' KB)</span>';prog()})})}
-imgInput("photo",600,"photoPrev","photo");imgInput("payShot",1200,"payPrev","payShot");
+imgInput("photo",600,"photoPrev","photo");
 $("cv").addEventListener("change",function(){var f=this.files[0];$("e_cv").textContent="";files.cv=null;$("cvPrev").textContent="";if(!f)return;if(f.size>2*1024*1024){$("e_cv").textContent="File is larger than 2 MB. Please upload a smaller file.";this.value="";return}var fr=new FileReader();fr.onload=function(){files.cv={name:f.name,type:f.type||"application/octet-stream",data:String(fr.result).split(",")[1]};$("cvPrev").textContent="✓ "+f.name+" ("+Math.round(f.size/1024)+" KB)"};fr.readAsDataURL(f)});
 
-/* payment apps */
-var APPS=[{c:"gp",n:"Google Pay",pkg:"com.google.android.apps.nbu.paisa.user",ios:"gpay://upi/pay"},{c:"pp",n:"PhonePe",pkg:"com.phonepe.app",ios:"phonepe://pay"},{c:"pt",n:"Paytm",pkg:"net.one97.paytm",ios:"paytmmp://pay"},{c:"bh",n:"BHIM",pkg:"in.org.npci.upiapp",ios:"upi://pay"}];
-function uq(){return "pa="+UPI+"&pn="+encodeURIComponent(PAYEE)+"&am="+FEE.toFixed(2)+"&mam="+FEE.toFixed(2)+"&cu=INR&mc=8299&tn="+encodeURIComponent("Job Registration Charges")}
-function appLink(a){var ua=navigator.userAgent||"";if(/Android/i.test(ua))return "intent://pay?"+uq()+"#Intent;scheme=upi;package="+a.pkg+";end";if(/iPhone|iPad|iPod/i.test(ua))return a.ios+"?"+uq();return "upi://pay?"+uq()}
-APPS.forEach(function(a){var l=document.createElement("a");l.className=a.c;l.href=appLink(a);l.textContent=a.n;$("apps").appendChild(l)});
-$("copyUpi").onclick=function(){var b=this;function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy UPI ID"},2000)}try{navigator.clipboard.writeText(UPI).then(ok,ok)}catch(e){ok()}};
-
 /* progress bar */
-var REQ=["name","dob","aadhaar","mobile","email","addr","pin","fName","mName","expSal","utr","sign"];
+var REQ=["name","dob","aadhaar","mobile","email","addr","pin","fName","mName","expSal","sign"];
 function prog(){var n=0,t=REQ.length+6;REQ.forEach(function(id){if(v(id))n++});["post","cat","gender","hasExp","comp"].forEach(function(k){if(state[k])n++});if(files.photo)n++;$("bar").style.width=Math.round(n/t*100)+"%"}
 document.addEventListener("input",prog);
 
@@ -403,10 +372,6 @@ chk(setE("acad",missing?"Please fill year, % marks and board for Class X and XII
 chk(setE("hasExp",state.hasExp?"":"Please choose Yes or No"),$("hasExp"));
 chk(setE("expSal",v("expSal")?"":"Enter expected salary"),$("expSal"));
 chk(setE("comp",state.comp?"":"Please choose Yes or No"),$("comp"));
-chk(setE("utr",/^\d{12}$/.test(v("utr"))||/^[A-Za-z0-9]{10,22}$/.test(v("utr"))?"":"Enter the 12-digit UPI transaction ID / UTR"),$("utr"));
-chk(setE("payDate",v("payDate")?"":"Enter payment date"),$("payDate"));
-chk(setE("payShot",files.payShot?"":"Please upload the payment screenshot","payShot"),$("payShot"));
-chk(setE("feeOk",$("feeOk").checked?"":"Please confirm you paid exactly ₹100 (non-refundable)","feeOk"),$("feeOk"));
 chk(setE("agree",$("agree").checked?"":"Please tick the declaration","agree"),$("agree"));
 chk(setE("sign",v("sign")?"":"Type your name as signature"),$("sign"));
 if(first){first.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)try{first.focus({preventScroll:true})}catch(e){}}
@@ -429,7 +394,6 @@ L.push("EXPERIENCE: "+(state.hasExp==="Yes"?(expTotalTxt||"-"):"Fresher"));ex.fo
 p("Current/last salary",v("curSal")?"₹"+v("curSal"):"");p("Expected salary","₹"+v("expSal"));p("Can join",v("notice"));L.push("");
 p("Languages",lg.join("; "));p("Computer knowledge",state.comp+(v("compSkills")?" – "+v("compSkills"):""));p("Hobbies",v("hobbies"));L.push("");
 rf.forEach(function(r,i){p("Reference "+(i+1),[r.name,r.desig,r.addr,r.ph].filter(Boolean).join(" | "))});p("Recommended by",v("recBy"));L.push("");
-p("Job Registration Charges","₹"+FEE+" (non-refundable) via UPI to "+UPI);p("UTR / Txn ID",v("utr"));p("Payment date",v("payDate").split("-").reverse().join("-"));p("Paid from",v("payer"));L.push("");
 L.push("Declaration accepted. Signed: "+v("sign")+", "+v("place"));
 return {text:L.join("\n"),acad:ac,exp:ex,refs:rf,langs:lg}}
 
@@ -445,7 +409,7 @@ father:v("fName"),fatherOcc:v("fOcc"),fatherPh:v("fPh"),fatherOff:v("fOff"),moth
 spouse:v("sName"),spouseOcc:v("sOcc"),spousePh:v("sPh"),spouseOff:v("sOff"),
 acad:b.acad,experience:state.hasExp==="Yes"?b.exp:[],totalExp:state.hasExp==="Yes"?expTotalTxt:"Fresher",curSalary:v("curSal"),expSalary:v("expSal"),joining:v("notice"),
 languages:b.langs.join("; "),computer:state.comp,computerSkills:v("compSkills"),hobbies:v("hobbies"),refs:b.refs,recommendedBy:v("recBy"),
-fee:FEE,upi:UPI,utr:v("utr"),payDate:v("payDate"),payer:v("payer"),signature:v("sign"),place:v("place"),summary:b.text,files:files};
+signature:v("sign"),place:v("place"),summary:b.text,files:files};
 if(!/^https:\/\/script\.google\.com\//.test(ENDPOINT)){$("e_form").textContent="Online submission is not set up yet. Please contact the school office.";return}
 var btn=$("submitBtn");btn.disabled=true;btn.textContent="Submitting… please wait";
 fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(pl)})
