@@ -294,7 +294,7 @@ b.onclick=function(){w.querySelectorAll(".chip").forEach(function(x){x.setAttrib
 var TEACH=["TGT","PRT / AT","NTT","Computer Teacher","Drawing Teacher","Music / Dance Teacher","PTI / Sports"];
 chipGroup("posts",TEACH.concat(["Librarian","Clerk","Accountant","Receptionist","Supervisor","Other"]),"post",function(o){
  $("subjWrap").hidden=!(o==="TGT"||o==="PRT / AT");$("otherPostWrap").hidden=o!=="Other"});
-chipGroup("cat",["GEN","OBC","SC","ST","EWS"],"cat");
+chipGroup("cat",["GEN","OBC","SC","ST"],"cat");
 chipGroup("gender",["Male","Female","Other"],"gender");
 chipGroup("hasExp",["Yes","No, I am a fresher"],"hasExp",function(o){$("expWrap").hidden=o!=="Yes";if(o==="Yes"&&!$("exp").children.length)addExp()});
 chipGroup("comp",["Yes","No"],"comp",function(o){$("compWrap").hidden=o!=="Yes"});
