@@ -76,14 +76,19 @@ details.sub summary::before{content:"＋ ";color:var(--acc)}details.sub[open] su
 /* interview slots */
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:6px;scroll-snap-type:x mandatory}
 .day{flex:none;scroll-snap-align:start;min-width:112px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:9px 10px;font:inherit;cursor:pointer;text-align:center;line-height:1.25}
-.day b{display:block;font-size:15px}.day small{font-size:11.5px;color:var(--mute)}
-.day[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}.day[aria-pressed="true"] small{color:#e9eefc}
+.day b{display:block;font-size:15px}.day small{font-size:11.5px;color:#1e9e4a;font-weight:600}
+.day[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}.day[aria-pressed="true"] small{color:#8ff0b0}
 .day:disabled{opacity:.45;cursor:not-allowed}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
-.slot{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 4px;font:600 14px system-ui,sans-serif;cursor:pointer}
-.slot small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
-.slot[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc2);color:#fff}.slot[aria-pressed="true"] small{color:#e6fffb}
-.slot:disabled{background:transparent;color:var(--mute);text-decoration:line-through;cursor:not-allowed;opacity:.6}
+.slot{border:1.5px solid #8fd19e;background:#e9f8ee;color:#14632f;border-radius:12px;padding:10px 4px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.slot small{display:block;font-weight:400;font-size:11px;color:#2f7d4a}
+.slot:hover{border-color:#1e9e4a}
+.slot[aria-pressed="true"]{background:#1e9e4a;border-color:#1e9e4a;color:#fff;box-shadow:0 0 0 3px rgba(30,158,74,.25)}.slot[aria-pressed="true"] small{color:#eafff1}
+.slot[aria-pressed="true"]::before{content:"✓ "}
+.slot:disabled{background:#fdecec;border-color:#f3b4b4;color:#c62828;text-decoration:line-through;cursor:not-allowed;opacity:1}
+.slot:disabled small{color:#c62828}
+@media (prefers-color-scheme:dark){.slot{background:#123d24;border-color:#2e7d4f;color:#c9f5d8}.slot small{color:#9fe0b6}.slot:disabled{background:#3d1616;border-color:#8a3030;color:#ff9b9b}.slot:disabled small{color:#ff9b9b}}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 .slotsel{background:var(--chip);border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:600}
 .slotsel.ok{border:2px solid var(--acc2)}
 .ptitle{font-size:12px;color:var(--mute);margin:12px 0 0;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
@@ -239,6 +244,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 <p class="hint">Walk-in interview at Canterbury Public School, B-Block, Yamuna Vihar. Choose a day and a 15-minute time. Booked times are crossed out.</p>
 <div id="slotLoad" class="note">Loading free interview slots…</div>
 <div class="days" id="slotDays"></div>
+<div class="legend" id="slotLegend" hidden><span><i style="background:#e9f8ee;border:1.5px solid #8fd19e"></i>Available</span><span><i style="background:#fdecec;border:1.5px solid #f3b4b4"></i>Booked</span><span><i style="background:#1e9e4a"></i>Your choice</span></div>
 <div id="slotTimes"></div>
 <div class="slotsel" id="slotSel" hidden></div>
 <div class="err" id="e_slot"></div>
@@ -381,7 +387,7 @@ function loadSlots(cb){slotState="loading";$("slotLoad").hidden=false;$("slotLoa
 function drawSlots(){var days=slotInfo.days.filter(function(d){return d.slots.some(function(s){return s.left>0})});
  $("slotDays").innerHTML="";$("slotTimes").innerHTML="";
  if(!days.length){$("slotLoad").innerHTML="All interview slots for the coming weeks are booked. Please submit your application – the school office will call you with a time.";slotState="none";return}
- $("slotLoad").hidden=true;
+ $("slotLoad").hidden=true;$("slotLegend").hidden=false;
  if(state.slot&&!days.some(function(d){return d.date===state.slot.date&&d.slots.some(function(s){return s.t===state.slot.time&&s.left>0})})){state.slot=null}
  if(!curDay||!days.some(function(d){return d.date===curDay}))curDay=state.slot?state.slot.date:days[0].date;
  days.forEach(function(d){var free=d.slots.filter(function(s){return s.left>0}).length,b=document.createElement("button");b.type="button";b.className="day";
