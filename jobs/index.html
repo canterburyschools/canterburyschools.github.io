@@ -231,8 +231,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-bottom:24px}
 
 <!-- 8 REFERENCES -->
 <div class="card">
-<h2><span>8</span>References</h2>
-<p class="hint">Two persons who know your work (not relatives).</p>
+<h2><span>8</span>References *</h2>
+<p class="hint">Two references are required – persons who know your work (not relatives). Name, designation and phone are required for both.</p>
 <div id="refs"></div>
 <label for="recBy">Recommended by <span class="op">(if any)</span></label><input id="recBy">
 <label>Resume / CV <span class="op">(optional, PDF or Word, max 2 MB)</span></label>
@@ -302,7 +302,7 @@ var files = {photo:null, cv:null};
 /* chip groups */
 function chipGroup(id,opts,key,cb){var w=$(id);opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;b.setAttribute("aria-pressed","false");
 b.onclick=function(){w.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});state[key]=o;$("e_"+key).textContent="";if(cb)cb(o);prog()};w.appendChild(b)})}
-var TEACH=["TGT","PRT / AT","NTT","Computer Teacher","Drawing Teacher","Music / Dance Teacher","PTI / Sports"];
+var TEACH=["TGT","PRT / AT","NTT","Computer Teacher","Drawing Teacher","Music / Dance Teacher","Special Educator"];
 chipGroup("posts",TEACH.concat(["Librarian","Clerk","Accountant","Receptionist","Supervisor","Other"]),"post",function(o){
  $("subjWrap").hidden=!(o==="TGT"||o==="PRT / AT");$("otherPostWrap").hidden=o!=="Other"});
 chipGroup("cat",["GEN","OBC","SC","ST"],"cat");
@@ -368,7 +368,7 @@ addLang("Hindi",1);addLang("English",1);$("addLang").onclick=function(){addLang(
 function getLangs(){var out=[];$("langs").querySelectorAll("tr").forEach(function(tr){var n=tr.dataset.name||(tr.querySelector("input[type=text]")||{}).value||"";var s=[];tr.querySelectorAll("input[type=checkbox]").forEach(function(c){if(c.checked)s.push({R:"Read",W:"Write",S:"Speak"}[c.dataset.s])});if(n.trim()&&s.length)out.push(n.trim()+": "+s.join(", "))});return out}
 
 /* references */
-[1,2].forEach(function(n){var d=document.createElement("div");d.className="sub";d.innerHTML='<div class="top"><b>Reference '+n+'</b></div><div class="row"><div><label>Name</label><input data-f="name"></div><div><label>Designation</label><input data-f="desig"></div></div><div class="row"><div><label>Address / organisation</label><input data-f="addr"></div><div><label>Phone</label><input data-f="ph" type="tel" inputmode="numeric" maxlength="10"></div></div>';$("refs").appendChild(d)});
+[1,2].forEach(function(n){var d=document.createElement("div");d.className="sub";d.innerHTML='<div class="top"><b>Reference '+n+' *</b></div><div class="row"><div><label>Name *</label><input data-f="name"></div><div><label>Designation *</label><input data-f="desig" placeholder="e.g. Principal, HOD"></div></div><div class="row"><div><label>Address / organisation</label><input data-f="addr"></div><div><label>Phone *</label><input data-f="ph" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div></div><div class="err" id="e_ref'+n+'"></div>';d.querySelector('[data-f=ph]').addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")});$("refs").appendChild(d)});
 function getRefs(){var out=[];$("refs").querySelectorAll(".sub").forEach(function(d){var r={};d.querySelectorAll("input").forEach(function(i){r[i.dataset.f]=i.value.trim()});if(r.name)out.push(r)});return out}
 
 /* files */
@@ -445,6 +445,10 @@ chk(setE("hasExp",state.hasExp?"":"Please choose Yes or No"),$("hasExp"));
 chk(setE("expSal",v("expSal")?"":"Enter expected salary"),$("expSal"));
 chk(setE("comp",state.comp?"":"Please choose Yes or No"),$("comp"));
 if(slotState==="ready"||slotState==="loading")chk(setE("slot",state.slot?"":(slotState==="loading"?"Slots are still loading – please wait a moment":"Please choose an interview slot"),"slotDays"),$("slotCard"));
+$("refs").querySelectorAll(".sub").forEach(function(d,i){var g=function(f){return d.querySelector('[data-f='+f+']')},m="";
+ if(!g("name").value.trim())m="Enter the name";else if(!g("desig").value.trim())m="Enter the designation";else if(!/^[6-9]\d{9}$/.test(g("ph").value.trim()))m="Enter a valid 10-digit phone number";
+ [g("name"),g("desig"),g("ph")].forEach(function(x){x.classList.toggle("bad",!!m&&!x.value.trim())});if(m&&!/^[6-9]\d{9}$/.test(g("ph").value.trim()))g("ph").classList.add("bad");
+ $("e_ref"+(i+1)).textContent=m?m+" of reference "+(i+1)+".":"";chk(!m,d)});
 chk(setE("agree",$("agree").checked?"":"Please tick the declaration","agree"),$("agree"));
 chk(setE("sign",v("sign")?"":"Type your name as signature"),$("sign"));
 if(first){first.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)try{first.focus({preventScroll:true})}catch(e){}}
