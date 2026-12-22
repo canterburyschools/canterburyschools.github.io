@@ -396,7 +396,7 @@ function drawSlots(){var days=slotInfo.days.filter(function(d){return d.slots.so
  $("slotLoad").hidden=true;$("slotLegend").hidden=false;
  (function(){var first=days[0],fullBefore=slotInfo.days.some(function(d){return d.date<first.date&&!d.slots.some(function(s){return s.left>0})}),
   freeAll=days.reduce(function(n,d){return n+d.slots.filter(function(s){return s.left>0}).length},0),msg="⚠ Slots are filling fast – please apply early.";
-  if(fullBefore){var x=new Date(first.date+"T12:00:00");x.setDate(x.getDate()-1);msg+=" All slots up to "+x.toLocaleDateString("en-GB",{day:"numeric",month:"long"})+" are already booked."}
+  if(fullBefore){var lastFull=slotInfo.days.filter(function(d){return d.date<first.date&&!d.slots.some(function(s){return s.left>0})}).pop(),x=new Date(lastFull.date+"T12:00:00");msg+=" All slots up to "+x.toLocaleDateString("en-GB",{day:"numeric",month:"long"})+" are already booked."}
   else if(freeAll<30){msg+=" Only "+freeAll+" slots are left."}
   $("slotRush").textContent=msg;$("slotRush").hidden=false})();
  if(state.slot&&!days.some(function(d){return d.date===state.slot.date&&d.slots.some(function(s){return s.t===state.slot.time&&s.left>0})})){state.slot=null}
