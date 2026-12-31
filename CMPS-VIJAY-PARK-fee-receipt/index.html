@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Fee Receipt | Canterbury Model Public School</title>
+<link rel="icon" href="logo.png">
+<style id="pg">@page{size:105mm 148mm;margin:0}</style>
+<style>
+:root{--navy:#14285f;--wine:#7b1e3a;--rose:#fbeef2;--line:#c9a9b4;--ink:#1d1d28;--mute:#5a5563}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#efe6e9;color:var(--ink);font:9.2pt/1.3 Arial,Helvetica,"Liberation Sans",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px}
+.bar button{font:700 16px Arial,sans-serif;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--wine);color:#fff;cursor:pointer}
+.bar button+button{background:#fff;color:var(--wine);border:1.5px solid var(--wine)}
+.bar button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#msg{text-align:center;font-size:17px;padding:40px 16px}
+#sheet{display:flex;justify-content:center;padding-bottom:24px}
+.r{position:relative;width:105mm;height:148mm;background:#fff;padding:4.6mm 6mm 4.6mm;overflow:hidden;display:flex;flex-direction:column}
+.r::before{content:"";position:absolute;inset:2.5mm;border:.35mm solid var(--navy);pointer-events:none}
+.top{display:flex;align-items:center;gap:3mm;border-bottom:.35mm solid var(--navy);padding-bottom:2mm}
+.top img{width:16.5mm;height:16.5mm;flex:none}
+.top div{flex:1;text-align:center}
+.top b{display:block;font:700 13.2pt/1.12 Georgia,"Times New Roman",serif;color:var(--navy)}
+.top small{display:block;font-size:7.4pt;color:var(--mute);margin-top:.6mm}.top small.a{color:var(--ink);font-weight:700;font-size:8pt}
+.no{display:flex;justify-content:space-between;align-items:center;background:var(--wine);color:#fff;margin:2mm 0 1.8mm;padding:1.3mm 2.5mm;font-weight:700}
+.no span:first-child{font-size:8pt;letter-spacing:.03em}.no span:last-child{font-size:12.5pt}
+.d{display:grid;grid-template-columns:1fr 34mm;gap:.7mm 3mm}.d div{min-width:0;overflow-wrap:anywhere}.d i{font-style:normal;color:var(--mute);font-size:8pt}
+.d .w{grid-column:1/3}
+table{width:100%;border-collapse:collapse;margin-top:1.8mm}
+th{background:var(--rose);color:var(--navy);font-size:8.2pt;text-align:left}
+th,td{border:.25mm solid var(--line);padding:.5mm 2mm}td:last-child,th:last-child{text-align:right;width:27mm}
+td small{color:var(--mute);font-size:7.6pt}
+tr.t td{font-weight:700;font-size:12pt;color:var(--navy);background:var(--rose)}
+.words{margin:1.4mm 0 0;font-size:8.6pt}.pay{margin:.8mm 0 0;font-size:8.6pt;overflow-wrap:anywhere}
+.end{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:4mm}
+.st{font-weight:700;font-size:8.4pt;border:.4mm solid;border-radius:1mm;padding:.9mm 2mm;max-width:46mm}
+.st.paid{color:#17633a}.st.subject{color:#8a4b00}.st.cancelled{color:#b3201a}
+.sg{text-align:center;font-size:8.2pt;width:36mm}.sg::before{content:"";display:block;height:8mm;border-bottom:.25mm solid var(--ink);margin-bottom:.7mm}
+.nt{margin:1.6mm 0 0;border-top:.25mm solid var(--line);padding-top:1mm;font-size:7pt;color:var(--mute);text-align:center}
+.cp{position:absolute;top:3.1mm;right:3.6mm;font-size:6.4pt;color:var(--mute)}
+.void{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 34pt Arial;color:rgba(179,32,26,.28);transform:rotate(-32deg);pointer-events:none}
+.two .r+.r::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:.25mm dashed #888}
+@media print{body{background:#fff}.bar,#msg{display:none!important}#sheet{display:block;padding:0;zoom:1!important}.two{display:flex!important;justify-content:flex-start!important;width:210mm}.r{break-inside:avoid}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" hidden><button id="p1" type="button">Print (A6, 1/4 of A4)</button><button id="p2" type="button">Print on A4 (parent + school copy)</button></div>
+<p id="msg" role="status">Opening the receipt…</p>
+<div id="sheet"></div>
+<script>
+var ENDPOINT="https://script.google.com/macros/s/AKfycbw4a_Gr7e15_jiE76s1YxYz9fcaqcWDUSA-fhhH0iJIHZJtHBddg97j1tbs3MTwlFHl/exec";
+// Fee heads in the order of the school's printed receipt
+var HEADS=[["Admission Fee","Admission Fee"],["Previous Balance","Balance till Dec 2026"],["Monthly Fee","Tuition Fee"],["Late Fee","Late Payment of Fee"],["Exam Fee","Examination Fee"],["Annual Charges","Annual Charges"],["Other","P.T.A."]];
+var R=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rs(n){return Number(n).toLocaleString("en-IN")}
+function words(n){
+  var a="Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen".split(" "),b=",,Twenty,Thirty,Forty,Fifty,Sixty,Seventy,Eighty,Ninety".split(",");
+  function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?" "+a[x%10]:"")}
+  var o=[],q=[[100000,"Lakh"],[1000,"Thousand"],[100,"Hundred"]];
+  q.forEach(function(p){var c=Math.floor(n/p[0]);if(c){o.push(two(c)+" "+p[1]);n%=p[0]}});
+  if(n||!o.length)o.push(two(n));return o.join(" ")}
+function months(){return R.lines.filter(function(l){return l[0]==="Monthly Fee"}).map(function(l){return new Date(l[1]+"-15T00:00:00Z").toLocaleDateString("en-IN",{month:"short",timeZone:"UTC"})+" "+l[1].slice(0,4)}).join(", ")}
+function one(copy){
+  var cash=R.mode==="Cash",num=R.no.replace(/^[CB]-/,""),tot=0,m=months();
+  var rows=HEADS.map(function(h){var v=R.lines.filter(function(l){return l[0]===h[0]}).reduce(function(a,l){return a+l[2]},0);tot+=v;
+    return"<tr><td>"+h[1]+(h[0]==="Monthly Fee"&&v?" <small>("+esc(m)+")</small>":"")+"</td><td>"+(v?rs(v)+".00":"–")+"</td></tr>"}).join("");
+  var by=cash?"Cash":(R.mode==="UPI"?"Online UPI":R.mode)+(R.txn?", No. "+R.txn:"")+(R.bank?", "+R.bank:"");
+  var st={paid:"PAID",subject:R.mode==="CHQ"?"Subject to clearance of CHQ":"Subject to bank confirmation",cancelled:"CANCELLED: payment not received"}[R.state];
+  return'<section class="r">'+(copy?'<span class="cp">'+copy+"</span>":"")+'<div class="top"><img src="logo.png" alt=""><div><b>Canterbury Model Public School</b><small>Run by Prabhat Shiksha Samiti (Regd.) &nbsp;|&nbsp; Recognised</small><small class="a">Vijay Park, Maujpur, Delhi-110053</small></div></div>'+
+  '<div class="no"><span>'+(cash?"CASH RECEIPT":"BANK / CHQ RECEIPT")+"</span><span>No. "+esc(num)+"</span></div>"+
+  '<div class="d"><div><i>Name:</i> <b>'+esc(R.name)+"</b></div><div><i>Date:</i> <b>"+esc(R.date)+"</b></div><div><i>Father:</i> "+esc(R.father)+"</div><div><i>Class:</i> <b>"+esc(R.cls)+"</b></div><div><i>Session:</i> 2026-27</div><div><i>Adm. No.:</i> <b>"+esc(R.adm)+"</b></div></div>"+
+  "<table><tr><th>Particulars</th><th>Amount (₹)</th></tr>"+rows+'<tr class="t"><td>TOTAL</td><td>₹'+rs(tot)+"</td></tr></table>"+
+  '<p class="words"><b>Rupees '+words(tot)+" Only</b></p><p class=\"pay\">Paid by: <b>"+esc(by)+"</b></p>"+
+  '<div class="end"><span class="st '+R.state+'">'+st+'</span><span class="sg">Signature</span></div>'+
+  '<p class="nt">Fee must be deposited by the 10th of every month. After that, ₹3 per day will be charged as late payment.</p>'+
+  (R.state==="cancelled"?'<div class="void">CANCELLED</div>':"")+(R.sample?'<div class="void" style="color:rgba(20,40,95,.13)">SAMPLE</div>':"")+"</section>"}
+function show(two){$("sheet").className=two?"two":"";$("sheet").innerHTML=two?one("Parent copy")+one("School copy"):one("");
+  $("pg").textContent=two?"@page{size:A4 portrait;margin:0}":"@page{size:105mm 148mm;margin:0}";fit(two)}
+function fit(two){$("sheet").style.zoom=Math.min(1.5,(innerWidth-20)/(two?794:397))}
+function draw(r){R=r;document.title="Receipt "+r.no.replace(/^[CB]-/,"")+" "+r.name;$("msg").hidden=true;$("bar").hidden=false;show(false)}
+function print2(two){show(two);var im=[].slice.call(document.images);Promise.all(im.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){window.print()})}
+$("p1").onclick=function(){print2(false)};$("p2").onclick=function(){print2(true)};
+window.onresize=function(){if(R)fit($("sheet").className==="two")};
+function open_(){var c=location.hash.slice(1);
+  if(!/^[0-9a-f]{32}$/.test(c)){$("msg").textContent="Please open the receipt from the link given by the school.";return}
+  fetch(ENDPOINT,{method:"POST",body:JSON.stringify({action:"receipt",code:c})}).then(function(r){return r.json()}).then(function(j){
+    if(j.ok)draw(j);else $("msg").textContent="Receipt not found. Please contact the school on WhatsApp: 7011709354"})
+  .catch(function(){$("msg").textContent="Could not connect. Check your internet and refresh the page."})}
+window.onhashchange=function(){location.reload()};
+open_();
+</script>
+</body>
+</html>
