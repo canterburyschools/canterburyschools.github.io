@@ -24,6 +24,7 @@ input[type=text],select{width:100%;padding:13px;border:1.5px solid var(--edge);b
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .err{color:var(--err);font-size:15px;font-weight:600}.err:not(:empty){margin-top:6px}
 .btn{display:block;width:100%;min-height:52px;border:0;border-radius:12px;padding:13px 10px;font:inherit;font-weight:700;font-size:17px;text-align:center;text-decoration:none;cursor:pointer;background:var(--acc);color:var(--ink);margin-top:14px}
+.tip{background:var(--soft);border:1.5px solid var(--acc);border-radius:12px;padding:12px 14px;margin:14px 0 0;text-align:center;font-weight:600}
 .lk{display:block;margin:12px auto 0;padding:10px;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
 .btn[disabled]{opacity:.55;cursor:default}.btn.wa{background:var(--grn);color:#fff}.btn.line{background:#fff;border:1.5px solid var(--edge)}
 .note{color:var(--mute);font-size:15px;margin:8px 0}.c{text-align:center}
@@ -86,8 +87,10 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 14px 30px}fo
 <p class="big" id="amt"></p>
 <p class="note c" id="whop"></p>
 <p class="c" data-t="payto" style="margin:8px 0"></p>
+<p class="c" data-t="pick" style="margin:14px 0 0;font-weight:700"></p>
+<div class="apps" id="apps"></div>
+<p class="tip" id="tip" role="status" hidden></p>
 <div id="qrtop"></div>
-<div id="mob" hidden><div class="apps" id="apps"></div></div>
 <details id="more"><summary data-t="more"></summary><p class="note" data-t="alt"></p>
 <div id="qrs">
 <p class="note c" id="desk" data-t="scan"></p>
@@ -143,7 +146,7 @@ h2:"2. Fee to pay",cls:"Class",father:"Father",prev:"Balance till December 2026"
 paid:"Paid",checking:"Submitted, school is checking",monthly:"fee",lateL:"Late fee",days:"days",total:"Total",late:"Last date is the 10th of every month. After that, late fee is ₹3 per day.",
 pay:"Pay",other:"Back",sel:"Please choose at least one fee.",allp:"Fee up to March 2027 is already paid or being checked.",
 h3:"3. Pay by UPI",payto:"Before entering your PIN, check the name: <b>CANTERBURY MODEL PUBLIC SCHOOL</b>",alt:"Copy the UPI ID and amount and pay from your UPI app, or scan the QR from another phone.",scan:"Scan this QR with any UPI app on your phone.",
-upi:"UPI ID",amount:"Amount",copy:"Copy",copied:"Copied",proc:"If the payment shows “processing”, please wait. Do not pay again.",change:"Change fee",more:"Payment not working? See other ways",anyapp:"Any other UPI app",bq:"QR not working? Use bank QR",bq0:"Show QR with amount",bqn:"Bank QR: type the amount yourself in the UPI app:",
+upi:"UPI ID",amount:"Amount",copy:"Copy",copied:"Copied",proc:"If the payment shows “processing”, please wait. Do not pay again.",change:"Change fee",more:"Payment not working? See other ways",anyapp:"Any other UPI app",anyapp2:"your UPI app",pick:"Tap your UPI app to pay",tip:"Open {app} on your phone and scan this QR. The amount will be filled in.",bq:"QR not working? Use bank QR",bq0:"Show QR with amount",bqn:"Bank QR: type the amount yourself in the UPI app:",
 h4:"4. After paying, enter the UTR number",utr:"12-digit UTR / UPI reference number",utrn:"Open the payment in your UPI app to find it. It may be called UTR, UPI Ref No. or UPI transaction ID.",submit:"Submit payment",sending:"Submitting…",
 okh:"✓ Payment details submitted",oknote:"This is not the final receipt. The fee is received once the school finds the payment in its bank account.",manh:"One step left",mannote:"Tap the green button and press Send in WhatsApp. The school gets your payment details only after you send the message.",
 wa:"Send on WhatsApp",print:"Save or print",again:"Pay for another child",help:"Need help? School WhatsApp:",utrL:"UTR",refL:"Reference",dateL:"Date",
@@ -158,7 +161,7 @@ h2:"2. जमा करने की फीस",cls:"कक्षा",father:"�
 paid:"जमा है",checking:"जानकारी मिल गई, स्कूल जाँच कर रहा है",monthly:"की फीस",lateL:"लेट फीस",days:"दिन",total:"कुल",late:"आखिरी तारीख हर महीने की 10 है। उसके बाद लेट फीस ₹3 प्रतिदिन है।",
 pay:"भुगतान करें",other:"वापस",sel:"कृपया कम से कम एक फीस चुनें।",allp:"मार्च 2027 तक की फीस जमा है या उसकी जाँच हो रही है।",
 h3:"3. UPI से भुगतान करें",payto:"PIN डालने से पहले नाम देखें: <b>CANTERBURY MODEL PUBLIC SCHOOL</b>",alt:"UPI ID और रकम कॉपी करके अपने UPI ऐप से भुगतान करें, या QR को दूसरे फोन से स्कैन करें।",scan:"अपने फोन के किसी भी UPI ऐप से यह QR स्कैन करें।",
-upi:"UPI ID",amount:"रकम",copy:"कॉपी",copied:"कॉपी हो गया",proc:"भुगतान “processing” दिखाए तो रुकें। दोबारा भुगतान न करें।",change:"फीस बदलें",more:"भुगतान नहीं हो रहा? दूसरे तरीके देखें",anyapp:"कोई और UPI ऐप",bq:"QR काम नहीं कर रहा? बैंक का QR देखें",bq0:"रकम वाला QR देखें",bqn:"बैंक का QR: UPI ऐप में यह रकम खुद भरें:",
+upi:"UPI ID",amount:"रकम",copy:"कॉपी",copied:"कॉपी हो गया",proc:"भुगतान “processing” दिखाए तो रुकें। दोबारा भुगतान न करें।",change:"फीस बदलें",more:"भुगतान नहीं हो रहा? दूसरे तरीके देखें",anyapp:"कोई और UPI ऐप",anyapp2:"अपना UPI ऐप",pick:"भुगतान के लिए अपना UPI ऐप दबाएँ",tip:"अपने फोन में {app} खोलें और यह QR स्कैन करें। रकम अपने आप भर जाएगी।",bq:"QR काम नहीं कर रहा? बैंक का QR देखें",bq0:"रकम वाला QR देखें",bqn:"बैंक का QR: UPI ऐप में यह रकम खुद भरें:",
 h4:"4. भुगतान के बाद UTR नंबर भरें",utr:"12 अंकों का UTR / UPI रेफरेंस नंबर",utrn:"यह UPI ऐप में उस भुगतान को खोलने पर मिलेगा। इसे UTR, UPI Ref No. या UPI transaction ID भी लिखा जाता है।",submit:"जानकारी जमा करें",sending:"भेज रहे हैं…",
 okh:"✓ भुगतान की जानकारी जमा हो गई",oknote:"यह अंतिम रसीद नहीं है। स्कूल के बैंक खाते में भुगतान मिलने पर ही फीस जमा मानी जाएगी।",manh:"एक काम बाकी है",mannote:"हरा बटन दबाएँ और WhatsApp में Send करें। मैसेज भेजने के बाद ही स्कूल को जानकारी मिलेगी।",
 wa:"WhatsApp पर भेजें",print:"सेव या प्रिंट करें",again:"दूसरे बच्चे की फीस भरें",help:"मदद चाहिए? स्कूल का WhatsApp:",utrL:"UTR",refL:"रेफरेंस",dateL:"तारीख",
@@ -166,7 +169,7 @@ nomatch:"एडमिशन नंबर और मोबाइल नंबर 
 net:"कनेक्ट नहीं हो सका। इंटरनेट देखें और फिर कोशिश करें।",net4:"जमा नहीं हो सका। दोबारा भुगतान न करें। इंटरनेट देखें और बटन फिर दबाएँ।",utrbad:"कृपया 12 अंकों का नंबर भरें।",utrused:"यह UTR नंबर किसी और बच्चे के लिए भरा जा चुका है। कृपया जाँचें।",
 changed:"यह फीस पहले ही जमा की जा चुकी है या बदल गई है। दोबारा भुगतान न करें। UTR नंबर के साथ स्कूल को WhatsApp करें।",need:"कृपया एडमिशन नंबर, बच्चे का नाम, पिता का नाम और कक्षा भरें।",sw:"नाम से खोजें",sw2:"एडमिशन नंबर से खोजें",many:"एक से ज़्यादा बच्चे मिले। कृपया बच्चे और पिता का पूरा नाम भरें।",nomatch2:"इस नाम और मोबाइल नंबर से कोई बच्चा नहीं मिला। नाम स्कूल रिकॉर्ड के अनुसार अंग्रेज़ी में भरें या स्कूल को WhatsApp करें।",need3:"कृपया बच्चे का नाम, पिता का नाम और मोबाइल के आखिरी 4 अंक भरें।",need2:"कृपया एडमिशन नंबर और मोबाइल के आखिरी 4 अंक भरें।"
 }};
-var L="en",S=null,busy=false,bank=false,byName=true,step=1,errs={};
+var L="en",S=null,busy=false,bank=false,byName=true,tip="",step=1,errs={};
 function $(i){return document.getElementById(i)}
 function t(k){return T[L][k]||k}
 function rs(n){return "₹"+Number(n).toLocaleString("en-IN")}
@@ -200,6 +203,8 @@ function pay(){
   return "pa="+UPI_ID+"&pn="+encodeURIComponent(PAYEE.toUpperCase())+"&am="+a.toFixed(2)+"&cu=INR&mc=5411&tn="+encodeURIComponent(note)}
 var APPS=[["Google Pay","com.google.android.apps.nbu.paisa.user","gpay://upi/pay"],["PhonePe","com.phonepe.app","phonepe://pay"],["Paytm","net.one97.paytm","paytmmp://pay"],["BHIM","in.org.npci.upiapp","bhim://upi/pay"],["","","upi://pay"]];
 var android=/Android/i.test(navigator.userAgent),ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+// A phone set to "Desktop site" hides its name: recognise it by its touch screen.
+if(!android&&!ios&&navigator.maxTouchPoints>1){if(/Macintosh/.test(navigator.userAgent))ios=true;else if(/Linux/.test(navigator.userAgent)&&!/CrOS/.test(navigator.userAgent))android=true}
 function draw(){
   document.documentElement.lang=L;$("lang").textContent=L==="en"?"हिन्दी":"English";$("lang").lang=L==="en"?"hi":"en";
   document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-t"))});
@@ -215,9 +220,9 @@ function draw(){
     var none=!S.items.some(function(i){return i.state==="due"&&/^\d|^prev$/.test(i.k)});if(none&&!total())$("sum2").innerHTML="<tr><td>"+t("allp")+"</td></tr>";
     $("b2").textContent=t("pay")+(total()?" "+rs(total()):"")}
   if(step===3){$("amt").textContent=$("amt2").textContent=rs(total());$("whop").textContent=S.name+", "+t("cls")+" "+S.cls;$("upi").textContent=UPI_ID;
-    $("mob").hidden=!(android||ios);$("desk").hidden=android||ios;(android||ios?$("more"):$("qrtop")).appendChild($("qrs"));var q=pay(),r=qrcode(0,"M");$("bq").textContent=t(bank?"bq0":"bq");$("bqn").hidden=!bank;$("bqn").textContent=t("bqn")+" "+rs(total());r.addData(bank?BANK_QR:"upi://pay?"+q);r.make();$("qr").innerHTML=r.createSvgTag({cellSize:4,margin:8,scalable:true});
+    $("tip").hidden=android||ios||!tip;$("tip").textContent=tip?t("tip").replace("{app}",tip==="*"?t("anyapp2"):tip):"";$("desk").hidden=android||ios;(android||ios?$("more"):$("qrtop")).appendChild($("qrs"));var q=pay(),r=qrcode(0,"M");$("bq").textContent=t(bank?"bq0":"bq");$("bqn").hidden=!bank;$("bqn").textContent=t("bqn")+" "+rs(total());r.addData(bank?BANK_QR:"upi://pay?"+q);r.make();$("qr").innerHTML=r.createSvgTag({cellSize:4,margin:8,scalable:true});
     $("apps").innerHTML="";APPS.forEach(function(a){var l=document.createElement("a");l.className="btn";l.textContent=a[0]||t("anyapp");
-      l.href=android&&a[1]?"intent://pay?"+q+"#Intent;scheme=upi;package="+a[1]+";end":(ios?a[2]:"upi://pay")+"?"+q;l.onclick=keep;$("apps").appendChild(l)})}
+      l.href=android&&a[1]?"intent://pay?"+q+"#Intent;scheme=upi;package="+a[1]+";end":(ios?a[2]:"upi://pay")+"?"+q;l.onclick=function(e){keep();if(android||ios)return;e.preventDefault();tip=a[0]||"*";draw();$("qr").scrollIntoView({behavior:"smooth",block:"center"})};$("apps").appendChild(l)})}
   if(step===5){$("h5").textContent=t(S.ref?"okh":"manh");$("ref").textContent=S.ref||"";$("ref").hidden=!S.ref;$("done").textContent=t(S.ref?"oknote":"mannote");
     table($("sum5"),[[S.name,t("cls")+" "+S.cls],[t("adm"),S.adm],[t("utrL"),S.utr],[t("dateL"),S.date.split("-").reverse().join("-")]])}
 }
@@ -236,7 +241,7 @@ $("b1").onclick=function(){
   busy=true;draw();
   call(q).then(function(j){busy=false;if(!j.ok){draw();return err(1,byName&&j.error==="nomatch"?"nomatch2":T.en[j.error]?j.error:"net")}begin({adm:j.adm||adm,last4:l4,name:j.name,father:j.father,cls:j.cls,items:j.items})})
   .catch(function(){busy=false;draw();err(1,"net")})};
-$("b2").onclick=function(){if(!total())return err(2,"sel");S.date=today();bank=false;show(3);keep()};
+$("b2").onclick=function(){if(!total())return err(2,"sel");S.date=today();bank=false;tip="";show(3);keep()};
 $("sw").onclick=function(){byName=!byName;err(1);draw();$(byName?"nm":"adm").focus()};
 $("back1").onclick=function(){S=null;keep();show(1)};
 $("back2").onclick=function(){err(4);show(2);keep()};
