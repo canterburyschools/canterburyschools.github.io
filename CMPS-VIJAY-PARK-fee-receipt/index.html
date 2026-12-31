@@ -35,7 +35,7 @@ th,td{border:.25mm solid var(--line);padding:.28mm 2mm;line-height:1.16}td:last-
 td small{color:var(--mute);font-size:7.6pt}
 tr.t td{font-weight:700;font-size:12pt;color:var(--wine);background:#e3f1f0}
 .words{margin:1.4mm 0 0;font-size:8.6pt}.pay{margin:.8mm 0 0;font-size:8.6pt;overflow-wrap:anywhere}
-.end{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:4mm}
+.part{color:var(--wine);margin:0 0 1.2mm;font-size:8.4pt;max-width:52mm}.end .st{display:inline-block}.end{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:4mm}
 .st{font-weight:700;font-size:8.4pt;border:.4mm solid;border-radius:1mm;padding:.9mm 2mm;max-width:46mm}
 .st.paid{color:#17633a}.st.subject{color:#8a4b00}.st.cancelled{color:#b3201a}
 .sg{text-align:center;font-size:8.2pt;width:36mm}.sg::before{content:"";display:block;height:8mm;border-bottom:.25mm solid var(--ink);margin-bottom:.7mm}
@@ -71,13 +71,13 @@ function one(copy){
   var rows=HEADS.map(function(h){var v=R.lines.filter(function(l){return l[0]===h[0]}).reduce(function(a,l){return a+l[2]},0);tot+=v;
     return"<tr><td>"+h[1]+(h[0]==="Monthly Fee"&&v?" <small>("+esc(m)+")</small>":"")+"</td><td>"+(v?rs(v)+".00":"–")+"</td></tr>"}).join("");
   var by=cash?"Cash":(R.mode==="UPI"?"Online UPI":R.mode)+(R.txn?", No. "+R.txn:"")+(R.bank?", "+R.bank:"");
-  var st={paid:"PAID",subject:R.mode==="CHQ"?"Subject to clearance of CHQ":"Subject to bank confirmation",cancelled:"CANCELLED: payment not received"}[R.state];
+  var st={paid:R.left?"RECEIVED":"PAID",subject:R.mode==="CHQ"?"Subject to clearance of CHQ":"Subject to bank confirmation",cancelled:"CANCELLED: payment not received"}[R.state];
   return'<section class="r">'+(copy?'<span class="cp">'+copy+"</span>":"")+'<div class="top"><img src="logo.png" alt=""><div><b>Canterbury Model Public School</b><small>Run by Prabhat Shiksha Samiti (Regd.) &nbsp;|&nbsp; Recognised</small><small class="a">Vijay Park, Maujpur, Delhi-110053</small><em>CANTERBURY SINCE 1982</em></div></div>'+
   '<div class="no"><span>'+(cash?"CASH RECEIPT":"BANK / CHQ RECEIPT")+"</span><span>No. "+esc(num)+"</span></div>"+
   '<div class="d"><div><i>Name:</i> <b>'+esc(R.name)+"</b></div><div><i>Date:</i> <b>"+esc(R.date)+"</b></div><div><i>Father:</i> "+esc(R.father)+"</div><div><i>Class:</i> <b>"+esc(R.cls)+"</b></div><div><i>Session:</i> 2026-27</div><div><i>Adm. No.:</i> <b>"+esc(R.adm)+"</b></div></div>"+
   "<table><tr><th>Particulars</th><th>Amount (₹)</th></tr>"+rows+'<tr class="t"><td>TOTAL</td><td>₹'+rs(tot)+"</td></tr></table>"+
   '<p class="words"><b>Rupees '+words(tot)+" Only</b></p><p class=\"pay\">Paid by: <b>"+esc(by)+"</b></p>"+
-  '<div class="end"><span class="st '+R.state+'">'+st+'</span><span class="sg">Signature</span></div>'+
+  '<div class="end"><div>'+(R.left?'<p class="part">Part payment. Still to pay: <b>₹'+rs(R.left)+"</b></p>":"")+'<span class="st '+R.state+'">'+st+'</span></div><span class="sg">Signature</span></div>'+
   '<p class="nt">Fee must be deposited by the 10th of every month. After that, ₹3 per day will be charged as late payment.</p>'+
   (R.state==="cancelled"?'<div class="void">CANCELLED</div>':"")+(R.sample?'<div class="void" style="color:rgba(20,40,95,.13)">SAMPLE</div>':"")+"</section>"}
 function show(two){$("sheet").className=two?"two":"";$("sheet").innerHTML=two?one("Parent copy")+one("School copy"):one("");
