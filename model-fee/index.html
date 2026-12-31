@@ -52,17 +52,20 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 14px 30px}fo
 <main>
 <section class="card" id="p1">
 <h2 tabindex="-1" data-t="h1"></h2>
-<label class="f" for="adm" data-t="adm"></label><input type="text" id="adm" inputmode="numeric" autocomplete="off" maxlength="12">
+<div id="ad"><label class="f" for="adm" data-t="adm"></label><input type="text" id="adm" inputmode="numeric" autocomplete="off" maxlength="12"></div>
+<div id="nmf" hidden>
+<label class="f" for="nm" data-t="nm"></label><input type="text" id="nm" autocomplete="off" maxlength="50">
+<label class="f" for="fa" data-t="fa"></label><input type="text" id="fa" autocomplete="off" maxlength="50">
+</div>
 <div id="live"><label class="f" for="l4" data-t="l4"></label><input type="text" id="l4" inputmode="numeric" autocomplete="off" maxlength="4">
 <p class="note" data-t="l4n"></p></div>
 <div id="man" hidden>
-<label class="f" for="nm" data-t="nm"></label><input type="text" id="nm" autocomplete="off" maxlength="50">
-<label class="f" for="fa" data-t="fa"></label><input type="text" id="fa" autocomplete="off" maxlength="50">
 <label class="f" for="cl" data-t="cl"></label><select id="cl"></select>
 <label class="f" for="pb" data-t="pb"></label><input type="text" id="pb" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0">
 </div>
 <div class="err" id="e1" role="alert"></div>
 <button class="btn" id="b1" type="button"></button>
+<button class="btn line" id="sw" type="button"></button>
 </section>
 
 <section class="card" id="p2" hidden>
@@ -140,10 +143,10 @@ okh:"✓ Payment details submitted",oknote:"This is not the final receipt. The f
 wa:"Send on WhatsApp",print:"Save or print",again:"Pay for another child",help:"Need help? School WhatsApp:",utrL:"UTR",refL:"Reference",dateL:"Date",
 nomatch:"Admission number and mobile number do not match. Please check both, or contact the school on WhatsApp.",wait:"Too many tries. Please try again after 30 minutes, or contact the school on WhatsApp.",
 net:"Could not connect. Check your internet and try again.",net4:"Could not submit. Do not pay again. Check your internet and press Submit once more.",utrbad:"Please enter the 12-digit number.",utrused:"This UTR number is already used for another student. Please check it.",
-changed:"These fees have already been submitted or changed. Do not pay again. Please contact the school on WhatsApp with your UTR number.",need:"Please fill the admission number, student's name, father's name and class.",need2:"Please enter the admission number and the last 4 digits of the mobile number."
+changed:"These fees have already been submitted or changed. Do not pay again. Please contact the school on WhatsApp with your UTR number.",need:"Please fill the admission number, student's name, father's name and class.",sw:"Forgot admission number? Search by name",sw2:"Search by admission number",many:"More than one student matches. Please type the full name of the student and father.",nomatch2:"No student found with this name and mobile number. Please type the names as in school records, or contact the school on WhatsApp.",need3:"Please enter the student's name, father's name and the last 4 digits of the mobile number.",need2:"Please enter the admission number and the last 4 digits of the mobile number."
 },hi:{
 addr:"विजय पार्क, मौजपुर, दिल्ली 110053. सत्र 2026-27 की फीस",h1:"1. अपने बच्चे की जानकारी भरें",adm:"एडमिशन नंबर",l4:"माता-पिता के मोबाइल नंबर के आखिरी 4 अंक",l4n:"वही मोबाइल नंबर जो स्कूल में दिया है।",
-nm:"बच्चे का नाम",fa:"पिता का नाम",cl:"कक्षा",pb:"स्कूल द्वारा बताया गया पुराना बकाया (₹), अगर हो",choose:"कक्षा चुनें",find:"फीस देखें",finding:"कृपया रुकें…",
+nm:"बच्चे का नाम (अंग्रेज़ी में)",fa:"पिता का नाम (अंग्रेज़ी में)",cl:"कक्षा",pb:"स्कूल द्वारा बताया गया पुराना बकाया (₹), अगर हो",choose:"कक्षा चुनें",find:"फीस देखें",finding:"कृपया रुकें…",
 h2:"2. फीस चुनें",cls:"कक्षा",father:"पिता",prev:"दिसंबर 2026 तक का बकाया",prevn:"यह पहले देना ज़रूरी है",oth:"अन्य फीस",othn:"इन्हें तभी चुनें जब स्कूल ने देने को कहा हो।",
 "Exam Fee":"परीक्षा फीस (जनवरी)","Annual Charges":"वार्षिक शुल्क","Admission Fee":"एडमिशन फीस","Other":"PTA फीस",ptan:"साल में एक बार, हर बच्चे के लिए नहीं",
 paid:"जमा है",checking:"जानकारी मिल गई, स्कूल जाँच कर रहा है",monthly:"की फीस",lateL:"लेट फीस",days:"दिन",total:"कुल",late:"आखिरी तारीख हर महीने की 10 है। उसके बाद लेट फीस ₹3 प्रतिदिन है।",
@@ -155,9 +158,9 @@ okh:"✓ भुगतान की जानकारी जमा हो गई
 wa:"WhatsApp पर भेजें",print:"सेव या प्रिंट करें",again:"दूसरे बच्चे की फीस भरें",help:"मदद चाहिए? स्कूल का WhatsApp:",utrL:"UTR",refL:"रेफरेंस",dateL:"तारीख",
 nomatch:"एडमिशन नंबर और मोबाइल नंबर मेल नहीं खाते। दोनों जाँचें या स्कूल को WhatsApp करें।",wait:"बहुत बार कोशिश हो चुकी है। 30 मिनट बाद फिर करें या स्कूल को WhatsApp करें।",
 net:"कनेक्ट नहीं हो सका। इंटरनेट देखें और फिर कोशिश करें।",net4:"जमा नहीं हो सका। दोबारा भुगतान न करें। इंटरनेट देखें और बटन फिर दबाएँ।",utrbad:"कृपया 12 अंकों का नंबर भरें।",utrused:"यह UTR नंबर किसी और बच्चे के लिए भरा जा चुका है। कृपया जाँचें।",
-changed:"यह फीस पहले ही जमा की जा चुकी है या बदल गई है। दोबारा भुगतान न करें। UTR नंबर के साथ स्कूल को WhatsApp करें।",need:"कृपया एडमिशन नंबर, बच्चे का नाम, पिता का नाम और कक्षा भरें।",need2:"कृपया एडमिशन नंबर और मोबाइल के आखिरी 4 अंक भरें।"
+changed:"यह फीस पहले ही जमा की जा चुकी है या बदल गई है। दोबारा भुगतान न करें। UTR नंबर के साथ स्कूल को WhatsApp करें।",need:"कृपया एडमिशन नंबर, बच्चे का नाम, पिता का नाम और कक्षा भरें।",sw:"एडमिशन नंबर याद नहीं? नाम से खोजें",sw2:"एडमिशन नंबर से खोजें",many:"एक से ज़्यादा बच्चे मिले। कृपया बच्चे और पिता का पूरा नाम भरें।",nomatch2:"इस नाम और मोबाइल नंबर से कोई बच्चा नहीं मिला। नाम स्कूल रिकॉर्ड के अनुसार अंग्रेज़ी में भरें या स्कूल को WhatsApp करें।",need3:"कृपया बच्चे का नाम, पिता का नाम और मोबाइल के आखिरी 4 अंक भरें।",need2:"कृपया एडमिशन नंबर और मोबाइल के आखिरी 4 अंक भरें।"
 }};
-var L="en",S=null,busy=false,bank=false,step=1,errs={};
+var L="en",S=null,busy=false,bank=false,byName=false,step=1,errs={};
 function $(i){return document.getElementById(i)}
 function t(k){return T[L][k]||k}
 function rs(n){return "₹"+Number(n).toLocaleString("en-IN")}
@@ -196,11 +199,11 @@ function draw(){
   document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-t"))});
   document.querySelectorAll("[data-c]").forEach(function(e){e.textContent=t("copy")});
   [1,2,4].forEach(function(n){err(n,errs[n])});
-  $("live").hidden=!ENDPOINT;$("man").hidden=!!ENDPOINT;
+  $("live").hidden=!ENDPOINT;$("man").hidden=!!ENDPOINT;$("ad").hidden=!!ENDPOINT&&byName;$("nmf").hidden=!!ENDPOINT&&!byName;$("sw").hidden=!ENDPOINT;$("sw").disabled=busy;$("sw").textContent=t(byName?"sw2":"sw");
   $("b1").textContent=t(busy?"finding":"find");$("b4").textContent=t(busy?"sending":"submit");$("b1").disabled=$("b4").disabled=$("back2").disabled=busy;
   $("cl").options[0].textContent=t("choose");
   if(!S)return;
-  $("who").innerHTML="<b>"+esc(S.name)+"</b>"+t("cls")+" "+esc(S.cls)+", "+t("father")+": "+esc(S.father);
+  $("who").innerHTML="<b>"+esc(S.name)+"</b>"+t("cls")+" "+esc(S.cls)+", "+t("father")+": "+esc(S.father)+"<br>"+t("adm")+": "+esc(S.adm);
   if(step===2){$("list").innerHTML=$("list2").innerHTML="";
     S.items.forEach(function(i){item(i,/^\d|^prev$/.test(i.k)?$("list"):$("list2"))});table($("sum2"));
     var none=!S.items.some(function(i){return i.state==="due"&&/^\d|^prev$/.test(i.k)});if(none&&!total())$("sum2").innerHTML="<tr><td>"+t("allp")+"</td></tr>";
@@ -222,11 +225,13 @@ $("b1").onclick=function(){
     if(!adm||v("nm").length<2||v("fa").length<2||!F)return err(1,"need");
     var it=b?[{k:"prev",amt:b}]:[];MONTHS.forEach(function(m){it.push({k:m,amt:F[0]})});["Exam Fee","Annual Charges","Admission Fee","Other"].forEach(function(k,n){it.push({k:k,amt:F[n+1]})});
     it.forEach(function(i){i.state="due"});return begin({adm:adm,name:v("nm"),father:v("fa"),cls:c,items:it})}
-  var l4=v("l4");if(!adm||!/^\d{4}$/.test(l4))return err(1,"need2");
+  var l4=v("l4"),ok4=/^\d{4}$/.test(l4),q={action:"lookup",last4:l4};
+  if(byName){q.name=v("nm");q.father=v("fa");if(q.name.length<2||q.father.length<2||!ok4)return err(1,"need3")}else{q.adm=adm;if(!adm||!ok4)return err(1,"need2")}
   busy=true;draw();
-  call({action:"lookup",adm:adm,last4:l4}).then(function(j){busy=false;if(!j.ok){draw();return err(1,T.en[j.error]?j.error:"net")}begin({adm:adm,last4:l4,name:j.name,father:j.father,cls:j.cls,items:j.items})})
+  call(q).then(function(j){busy=false;if(!j.ok){draw();return err(1,byName&&j.error==="nomatch"?"nomatch2":T.en[j.error]?j.error:"net")}begin({adm:j.adm||adm,last4:l4,name:j.name,father:j.father,cls:j.cls,items:j.items})})
   .catch(function(){busy=false;draw();err(1,"net")})};
 $("b2").onclick=function(){if(!total())return err(2,"sel");S.date=today();bank=false;show(3);keep()};
+$("sw").onclick=function(){byName=!byName;err(1);draw();$(byName?"nm":"adm").focus()};
 $("back1").onclick=function(){S=null;keep();show(1)};
 $("back2").onclick=function(){err(4);show(2);keep()};
 $("bq").onclick=function(){bank=!bank;draw()};
@@ -247,7 +252,7 @@ document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){v
   function ok(){b.textContent=t("copied");setTimeout(function(){b.textContent=t("copy")},2000)}
   try{navigator.clipboard.writeText(x).then(ok,function(){window.prompt(t("copy"),x)})}catch(e){window.prompt(t("copy"),x)}}});
 $("lang").onclick=function(){L=L==="en"?"hi":"en";try{localStorage.setItem("cmpslang",L)}catch(e){}draw();keep()};
-["adm","l4"].forEach(function(i){$(i).onkeydown=function(e){if(e.key==="Enter"&&ENDPOINT)$("b1").click()}});
+["adm","l4","nm","fa"].forEach(function(i){$(i).onkeydown=function(e){if(e.key==="Enter"&&ENDPOINT)$("b1").click()}});
 $("cl").add(new Option("",""));Object.keys(FEES).forEach(function(c){$("cl").add(new Option(c,c))});
 try{L=localStorage.getItem("cmpslang")==="hi"?"hi":"en"}catch(e){}
 try{var k=JSON.parse(sessionStorage.getItem("cmpsfee"));if(k&&k.S){S=k.S;step=k.step}}catch(e){} // phone may reload the page after the UPI app
