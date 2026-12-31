@@ -31,7 +31,7 @@ body{margin:0;background:#efe6e9;color:var(--ink);font:9.2pt/1.3 Arial,Helvetica
 .d .w{grid-column:1/3}
 table{width:100%;border-collapse:collapse;margin-top:1.8mm}
 th{background:var(--rose);color:var(--navy);font-size:8.2pt;text-align:left}
-th,td{border:.25mm solid var(--line);padding:.5mm 2mm}td:last-child,th:last-child{text-align:right;width:27mm}
+th,td{border:.25mm solid var(--line);padding:.28mm 2mm;line-height:1.16}td:last-child,th:last-child{text-align:right;width:27mm}
 td small{color:var(--mute);font-size:7.6pt}
 tr.t td{font-weight:700;font-size:12pt;color:var(--navy);background:var(--rose)}
 .words{margin:1.4mm 0 0;font-size:8.6pt}.pay{margin:.8mm 0 0;font-size:8.6pt;overflow-wrap:anywhere}
@@ -54,7 +54,7 @@ tr.t td{font-weight:700;font-size:12pt;color:var(--navy);background:var(--rose)}
 <script>
 var ENDPOINT="https://script.google.com/macros/s/AKfycbw4a_Gr7e15_jiE76s1YxYz9fcaqcWDUSA-fhhH0iJIHZJtHBddg97j1tbs3MTwlFHl/exec";
 // Fee heads in the order of the school's printed receipt
-var HEADS=[["Admission Fee","Admission Fee"],["Previous Balance","Balance till Dec 2026"],["Monthly Fee","Tuition Fee"],["Late Fee","Late Payment of Fee"],["Exam Fee","Examination Fee"],["Annual Charges","Annual Charges"],["Other","P.T.A."]];
+var HEADS=[["Admission Fee","Admission Fee"],["Previous Balance","Balance till Dec 2026"],["Monthly Fee","Tuition Fee"],["Late Fee","Late Payment of Fee"],["Exam Fee","Examination Fee"],["Annual Charges","Annual Charges"],["Other","P.T.A."],["Registration Fee","Registration Fee"],["Misc. Fee","Misc. Fee"]];
 var R=null;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
