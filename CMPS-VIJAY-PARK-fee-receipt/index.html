@@ -71,7 +71,7 @@ function one(copy){
   var rows=HEADS.map(function(h){var v=R.lines.filter(function(l){return l[0]===h[0]}).reduce(function(a,l){return a+l[2]},0);tot+=v;
     return"<tr><td>"+h[1]+(h[0]==="Monthly Fee"&&v?" <small>("+esc(m)+")</small>":"")+"</td><td>"+(v?rs(v)+".00":"–")+"</td></tr>"}).join("");
   var by=cash?"Cash":(R.mode==="UPI"?"Online UPI":R.mode)+(R.txn?", No. "+R.txn:"")+(R.bank?", "+R.bank:"");
-  var st={paid:R.left?"RECEIVED":"PAID",subject:R.mode==="CHQ"?"Subject to clearance of CHQ":"Subject to bank confirmation",cancelled:"CANCELLED: payment not received"}[R.state];
+  var st={paid:R.left?"RECEIVED":"PAID",subject:R.mode==="CHQ"?"Subject to clearance of CHQ":"Subject to bank confirmation",cancelled:"CANCELLED. This receipt is not valid"}[R.state];
   return'<section class="r">'+(copy?'<span class="cp">'+copy+"</span>":"")+'<div class="top"><img src="logo.png" alt=""><div><b>Canterbury Model Public School</b><small>Run by Prabhat Shiksha Samiti (Regd.) &nbsp;|&nbsp; Recognised</small><small class="a">Vijay Park, Maujpur, Delhi-110053</small><em>CANTERBURY SINCE 1982</em></div></div>'+
   '<div class="no"><span>'+(cash?"CASH RECEIPT":"BANK / CHQ RECEIPT")+"</span><span>No. "+esc(num)+"</span></div>"+
   '<div class="d"><div><i>Name:</i> <b>'+esc(R.name)+"</b></div><div><i>Date:</i> <b>"+esc(R.date)+"</b></div><div><i>Father:</i> "+esc(R.father)+"</div><div><i>Class:</i> <b>"+esc(R.cls)+"</b></div><div><i>Session:</i> 2026-27</div><div><i>Adm. No.:</i> <b>"+esc(R.adm)+"</b></div></div>"+
